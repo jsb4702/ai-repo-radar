@@ -31,9 +31,13 @@ python3 trends.py                               # 3) 방향 요약
 - **Cloudflare Pages**: 빌드 명령 없음 / 출력 `public` / 정적자산 대역폭 무제한
 - push마다 자동 재배포
 
-## 카테고리 (17)
-MCP · Browser · Agent · RAG · Fine-tuning · Multimodal · Code-AI · Robotics · RL ·
-Vision · Audio-Speech · NLP · Eval · MLOps · Dataset · Prompt · LLM
+## 카테고리 (22 + Other)
+Security · CAD · 3D-Modeling · MCP · Browser · Agent · RAG · Fine-tuning · Multimodal ·
+Code-AI · Robotics · RL · Vision · Audio-Speech · NLP · Eval · MLOps · Dataset · Prompt ·
+LLM · Learning · Framework
+
+CAD·3D-Modeling 은 토픽 검색에 더해 이름·설명 문구 검색(`SEED_PHRASES`)으로도 모으고,
+상용 CAD 이름을 내건 가짜 설치 의심 repo 는 `looks_fake()` 로 뺀다(`categories.py`).
 
 ## 점수(prod_score) 산식
 유지보수 최신성(40) + 라이선스(20) + 인기 로그스케일(25) + 문서/메타(15). archived = 0.

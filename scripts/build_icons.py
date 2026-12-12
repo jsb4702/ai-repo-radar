@@ -42,6 +42,8 @@ UI_ICONS = {
 # 카테고리 → Lucide 이름 (키 = categories.py 의 카테고리 이름)
 CAT_ICONS = {
     "Security": "shield-check",
+    "CAD": "drafting-compass",
+    "3D-Modeling": "rotate-3d",
     "MCP": "plug",
     "Browser": "globe",
     "Agent": "bot",

@@ -25,7 +25,8 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from categories import SEED_TOPICS, classify
+from categories import (DESIGN_CATEGORIES, SEED_PHRASES, SEED_TOPICS, classify,
+                        looks_fake)
 
 # ---- 설정 -------------------------------------------------------------
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -77,7 +78,16 @@ def gh_get(url, retries=4):
 
 def search_topic(topic, since_iso):
     """한 topic에 대해 최근 push + 별점 필터로 검색, repo dict 리스트 반환."""
-    q = f"topic:{topic} pushed:>={since_iso} stars:>={MIN_STARS}"
+    return _search(f"topic:{topic}", topic, since_iso)
+
+
+def search_phrase(phrase, since_iso):
+    """이름·설명에 문구가 들어간 repo 검색 (토픽을 안 단 repo 용). 필터는 topic 검색과 같다."""
+    return _search(f'"{phrase}" in:name,description', phrase, since_iso)
+
+
+def _search(cond, topic, since_iso):
+    q = f"{cond} pushed:>={since_iso} stars:>={MIN_STARS}"
     results = []
     for page in range(1, MAX_PAGES + 1):
         params = urllib.parse.urlencode({
@@ -161,20 +171,28 @@ def main():
               "GITHUB_TOKEN=ghp_xxx 로 다시 실행 권장.", file=sys.stderr)
 
     since = (datetime.now(timezone.utc) - timedelta(days=RECENT_DAYS)).date().isoformat()
-    print(f"수집 시작: 최근 {RECENT_DAYS}일(push>={since}), stars>={MIN_STARS}, topics={len(SEED_TOPICS)}개")
+    print(f"수집 시작: 최근 {RECENT_DAYS}일(push>={since}), stars>={MIN_STARS}, topics={len(SEED_TOPICS)}개, 문구={len(SEED_PHRASES)}개")
 
     seen = {}  # full_name -> record (dedupe)
-    for topic in SEED_TOPICS:
-        print(f"[topic] {topic} ...", end="", flush=True)
-        items = search_topic(topic, since)
+    fakes = set()  # CAD·3D 쪽에서 가짜 설치 repo 로 의심돼 뺀 것 (로그용)
+    seeds = [("topic", t) for t in SEED_TOPICS] + [("문구", p) for p in SEED_PHRASES]
+    for kind, seed in seeds:
+        print(f"[{kind}] {seed} ...", end="", flush=True)
+        items = (search_topic if kind == "topic" else search_phrase)(seed, since)
         added = 0
         for r in items:
             fn = r.get("full_name")
             if not fn or fn in seen:
                 continue
-            score, reasons = prod_score(r)
             created = r.get("created_at")
             age_days = max((datetime.now(timezone.utc) - _parse(created)).days, 1) if created else 9999
+            category = classify(r.get("topics"), r.get("description"), r.get("language"))
+            if kind == "문구" and category not in DESIGN_CATEGORIES:
+                continue
+            if category in DESIGN_CATEGORIES and looks_fake(r, age_days):
+                fakes.add(fn)
+                continue
+            score, reasons = prod_score(r)
             seen[fn] = {
                 "name": fn,
                 "url": r.get("html_url"),
@@ -188,7 +206,7 @@ def main():
                 "created_at": (r.get("created_at") or "")[:10],
                 "archived": r.get("archived", False),
                 "open_issues": r.get("open_issues_count", 0),
-                "category": classify(r.get("topics"), r.get("description"), r.get("language")),
+                "category": category,
                 "prod_score": score,
                 "prod_reasons": reasons,
                 "star_velocity": round(r.get("stargazers_count", 0) / age_days, 1),  # 일평균 ⭐(급상승 프록시)
@@ -199,6 +217,8 @@ def main():
             added += 1
         print(f" +{added} (누적 {len(seen)})")
         time.sleep(SLEEP_SEC)
+    if fakes:
+        print(f"가짜 설치 의심 repo 제외: {len(fakes)}개 — {', '.join(sorted(fakes))}")
 
     # ── 기존 요약 보존(merge) ── fetch는 통째 덮어쓰므로, 이미 만든 한글요약을
     # 같은 repo에 그대로 이어붙인다. 새 repo만 summary_ko=None → 다음 summarize가 채움.

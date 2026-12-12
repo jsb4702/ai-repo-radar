@@ -159,7 +159,8 @@ class ShrinkGuardTest(unittest.TestCase):
         import tempfile
         self.tmp = tempfile.mkdtemp()
         self.out = f"{self.tmp}/repos.json"
-        for p, v in [("OUT_PATH", self.out), ("SEED_TOPICS", ["llm"]), ("SLEEP_SEC", 0)]:
+        for p, v in [("OUT_PATH", self.out), ("SEED_TOPICS", ["llm"]), ("SEED_PHRASES", []),
+                     ("SLEEP_SEC", 0)]:
             patcher = mock.patch.object(fetch_repos, p, v)
             patcher.start()
             self.addCleanup(patcher.stop)

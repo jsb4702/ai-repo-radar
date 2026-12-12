@@ -5,7 +5,7 @@
 repo 4,589개 데이터가 있는데 검색 진입점이 1개 = 롱테일 유입 0.
 
 출력:
-  public/c/<slug>/index.html   카테고리별 정적 페이지 (21개)
+  public/c/<slug>/index.html   카테고리별 정적 페이지 (카테고리 수만큼)
   public/sitemap.xml           lastmod 포함 재생성
   public/index.html            카테고리 링크 블록 주입(마커 사이)
 
@@ -33,6 +33,8 @@ CARDS_PER_PAGE = 200
 # 카테고리 키는 categories.py의 CATEGORIES 순서와 일치해야 한다.
 KO_LABEL = {
     "Security": "AI 보안",
+    "CAD": "설계·도면",
+    "3D-Modeling": "3D 모델링",
     "MCP": "MCP 서버",
     "Browser": "브라우저 자동화",
     "Agent": "AI 에이전트",
@@ -172,6 +174,15 @@ def build_page(cat: str, repos: list, trend: dict, cats: list, gen_date: str, cs
         else ""
     )
 
+    # 새로 생긴 카테고리는 다음 로컬 런이 트렌드를 만들기 전까지 요약이 없다 → 빈 상자 대신
+    # 구역째 뺀다(app.js renderTrend() 와 같은 처리).
+    trend_html = f"""    <section class="trend">
+      <div class="trend-head"><span class="trend-eyebrow">{icon("../../", "i-radar")}{e(cat)} 지금 흐름</span></div>
+      <p class="trend-summary">{e(summary)}</p>
+      <div class="trend-keywords">{kw_html}</div>
+    </section>
+""" if summary else ""
+
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -205,12 +216,7 @@ def build_page(cat: str, repos: list, trend: dict, cats: list, gen_date: str, cs
   </header>
 
   <main class="wrap">
-    <section class="trend">
-      <div class="trend-head"><span class="trend-eyebrow">{icon("../../", "i-radar")}{e(cat)} 지금 흐름</span></div>
-      <p class="trend-summary">{e(summary)}</p>
-      <div class="trend-keywords">{kw_html}</div>
-    </section>
-
+{trend_html}
     <div class="grid">
 {chr(10).join(card_html(r) for r in shown)}
     </div>

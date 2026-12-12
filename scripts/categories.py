@@ -3,7 +3,16 @@
 각 카테고리 = GitHub topics(우선) + description 키워드(보조).
 순서 = 우선순위(구체적 → 광범위). 위에서부터 먼저 매칭되면 확정.
 못 거른 repo만 로컬 LLM(2단)으로 분류.
+키워드는 부분 문자열 비교다. 짧아서 엉뚱한 단어에 걸리는 말(cad → academic·caddy)은
+_w("cad") 처럼 단어 경계 정규식으로 넣는다.
 """
+import re
+
+
+def _w(word):
+    """단어 단위로만 맞는 키워드 (academic 의 cad, brevity 의 revit 같은 오탐 방지)."""
+    return re.compile(rf"(?<![a-z0-9]){re.escape(word)}(?![a-z0-9])")
+
 
 # (카테고리, topics 집합, 키워드 집합) — 위일수록 우선
 CATEGORIES = [
@@ -22,6 +31,39 @@ CATEGORIES = [
         "red-teaming", "adversarial attack", "supply chain", "vulnerability scanner",
         "agent security", "model security", "guardrail", "ai safety", "data exfiltration",
         "model poisoning", "secure your llm", "secure your ai", "malicious model",
+    }),
+    # CAD·3D 모델링(2026-12-12 추가) — MCP·Agent 보다 앞에 둔다. SolidWorks·Blender 용
+    # MCP 서버나 에이전트 스킬도 도구 종류가 아니라 CAD·3D 쪽에 모아 보려는 것.
+    ("CAD", {
+        "cad", "3d-cad", "2d-cad", "cad-cam", "cad-software", "cad-kernel", "cad-viewer",
+        "cad-automation", "cad-generation", "text-to-cad", "code-cad", "computer-aided-design",
+        "parametric-cad", "parametric-modeling", "parametric-design", "technical-drawing",
+        "technical-drawings", "brep", "b-rep", "nurbs", "step-file", "opencascade", "occt",
+        "openscad", "freecad", "freecad-addon", "freecad-workbench", "freecad-macros",
+        "cadquery", "build123d", "solidworks", "solidworks-api", "fusion360", "fusion-360",
+        "autodesk-fusion", "onshape", "catia", "siemens-nx", "autocad", "autolisp", "librecad",
+        "dxf", "dwg", "ifc", "bim", "openbim", "ifcopenshell", "revit", "revit-api", "archicad",
+        "grasshopper", "grasshopper3d", "rhino3d", "rhinocommon", "sketchup",
+    }, {
+        _w("cad"), "computer-aided design", "computer aided design", "solidworks", "freecad",
+        "openscad", "autocad", "cadquery", "build123d", "opencascade", "open cascade",
+        "fusion 360", "sketchup", "parametric model", "boundary representation",
+        "building information model", _w("bim"), _w("ifc"), _w("dwg"), _w("dxf"), _w("revit"),
+        _w("step files"), _w("nurbs"),
+    }),
+    ("3D-Modeling", {
+        "3d-modeling", "3d-modelling", "3d-models", "3d-model", "3d-scanning",
+        "3d-generation", "text-to-3d", "image-to-3d",
+        "3d-reconstruction", "gaussian-splatting", "3d-gaussian-splatting", "3dgs",
+        "neural-radiance-fields", "photogrammetry", "multi-view-stereo",
+        "surface-reconstruction", "mesh-processing", "mesh-generation", "geometry-processing",
+        "retopology", "blender", "blender3d", "blender-addon", "blender-addons",
+        "blender-python", "blender-mcp", "orcaslicer", "3mf",
+    }, {
+        "3d model", "3d-model", "3d print", "3d-print", "3d reconstruction", "3d generation",
+        "3d asset", "3d mesh", "3d scan", "text-to-3d", "image-to-3d", "gaussian splat",
+        "radiance field", "photogrammetry", "structure from motion", "mesh generation",
+        "mesh processing", _w("blender"),
     }),
     ("MCP", {
         "mcp", "mcp-server", "mcp-servers", "model-context-protocol", "mcp-client",
@@ -153,6 +195,15 @@ CATEGORIES = [
         "large language model", "language model", "prompt engineering", "chatbot",
         "foundation model", "gpt", "instruction-following",
     }),
+    # 3D-Modeling 의 느슨한 신호 — 로봇(LiDAR, 3D 프린트 부품을 쓰는 로봇팔)·비전·게임 쪽과
+    # 겹치는 말이라 위 카테고리가 먼저 가져가고 남은 것만 잡는다. 이름이 같으므로 화면에서는 위 3D-Modeling 과 한 탭이다.
+    ("3D-Modeling", {
+        "3d", "point-cloud", "point-clouds", "pointcloud", "nerf", "gltf", "glb",
+        "3d-graphics", "3d-vision", "computational-geometry", "openusd",
+        "3d-printing", "3d-printer", "3d-print", "3d-viewer", "structure-from-motion",
+    }, {
+        "point cloud", "pointcloud", _w("gltf"),
+    }),
     # ↓ 낮은 우선순위: 위 구체 카테고리 다 놓친 leftover만 잡음 (범용 ML·교육)
     ("Learning", {
         "tutorial", "tutorials", "course", "awesome", "awesome-list", "roadmap",
@@ -186,9 +237,39 @@ def classify(topics, description, language=None):
             return cat
     # 2순위: description 키워드
     for cat, _, keywords in CATEGORIES:
-        if any(kw in desc for kw in keywords):
+        if any(kw in desc if isinstance(kw, str) else kw.search(desc) for kw in keywords):
             return cat
     return FALLBACK
+
+
+# ---- CAD·3D 전용 수집 규칙 ---------------------------------------------
+# 이 분야는 토픽을 안 다는 repo 가 많고(2026-12-12 실측: FreeCAD 34개 중 10개), 상용 CAD
+# 이름을 내건 가짜 설치 repo 도 많아서 두 가지를 따로 둔다.
+DESIGN_CATEGORIES = {"CAD", "3D-Modeling"}
+
+# 가짜 설치 repo 가 다는 토픽. crack-propagation·crack-detection 같은 정상 토픽은 안 걸린다.
+_FAKE_TOPIC = re.compile(
+    r"^(how-to-(install|setup|download|get)-|guide-setup-|download-)|(^|-)(keygen|full-installer)($|-)"
+    r"|(^|-)crack(ed)?($|-(19|20)\d\d$)")
+# 이름+출생연도 꼴 계정 — 같은 날 여러 개 만들어져 소스 없는 애드온 zip 만 올리는 유형
+_THROWAWAY_OWNER = re.compile(r"^[a-z]{6,}19[5-9]\d$")
+
+
+def looks_fake(repo, age_days):
+    """가짜 설치·크랙 유포로 보이는 repo 면 True. repo 는 GitHub Search 응답 원본.
+
+    2026-12-12 실측 특징: 만든 지 얼마 안 됐고, 소스가 없거나(None) HTML 한 장이고,
+    별은 100개 안팎인데 fork 가 거의 없다(README 에 'PowerShell Setup' 버튼만 있음).
+    정상 신규 repo 는 fork 가 별의 4% 를 넘는 편이라 그 아래만 거른다.
+    """
+    if any(_FAKE_TOPIC.search(t) for t in (repo.get("topics") or [])):
+        return True
+    if repo.get("language") not in (None, "HTML") or age_days > 180:
+        return False
+    owner = (repo.get("full_name") or "").split("/")[0].lower()
+    if _THROWAWAY_OWNER.match(owner):
+        return True
+    return repo.get("forks_count", 0) < 0.04 * repo.get("stargazers_count", 0)
 
 
 # 수집용 시드 쿼리 (GitHub Search q에 던질 topic) — 풀 실행 시 사용
@@ -207,4 +288,21 @@ SEED_TOPICS = [
     # 하네스 니치 시드 — 검증코어(할루신·가드레일·옵저버빌리티)·라우팅·컨텍스트 관리 repo 수집용
     "hallucination-detection", "guardrails", "llm-observability", "llm-gateway",
     "semantic-router", "prompt-optimization", "structured-output", "agent-memory",
+    # CAD 시드
+    "cad", "parametric-cad", "parametric-modeling", "computer-aided-design", "text-to-cad",
+    "cad-automation", "opencascade", "brep", "nurbs", "openscad", "freecad", "cadquery",
+    "build123d", "solidworks", "fusion360", "autocad", "dxf", "dwg", "bim", "ifc",
+    "revit", "grasshopper", "rhino3d", "sketchup",
+    # 3D 모델링 시드 — "3d"·"mesh"·"stl"·"sdf" 는 게임 엔진·네트워크·C++ 가 섞여서 뺐다
+    "3d-modeling", "3d-models", "3d-printing", "3d-reconstruction", "3d-generation",
+    "text-to-3d", "image-to-3d", "gaussian-splatting", "photogrammetry", "point-cloud",
+    "mesh-processing", "mesh-generation", "geometry-processing", "blender", "blender-addon",
+]
+
+# 이름·설명 문구 검색 — 토픽을 안 단 CAD·3D repo 수집용. 검색이 느슨해서(CAD → caddy·cadvisor)
+# classify 결과가 DESIGN_CATEGORIES 인 것만 받는다.
+SEED_PHRASES = [
+    "CAD", "SolidWorks", "FreeCAD", "OpenSCAD", "AutoCAD", "STEP files",
+    "3D modeling", "3D printing", "3D reconstruction", "3D generation",
+    "gaussian splatting", "mesh generation", "point cloud", "Blender",
 ]
