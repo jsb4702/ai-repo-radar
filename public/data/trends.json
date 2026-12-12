@@ -462,7 +462,7 @@
       ]
     }
   },
-  "overall": "AI 오픈소스 생태계는 단순한 모델 개발을 넘어, 에이전트가 복잡한 작업을 수행하는 **시스템 통합 및 자동화** 방향으로 강력하게 이동하고 있습니다. 특히, 에이전트의 지능을 높이기 위해 외부 도구 연동, 장기 기억, 그리고 다양한 데이터(멀티모달, 웹 등)를 구조화하여 활용하는 능력이 핵심 동력입니다. 기술적으로는 모델을 로컬 및 엣지 환경에서 효율적으로 구동하는 **경량화 및 배포 최적화**와, 개발 전 과정에 걸쳐 시스템의 신뢰성을 검증하는 **평가 및 보안 강화**가 중요한 축을 이루고 있습니다.",
+  "overall": "AI 오픈소스 생태계는 단순한 모델 개발을 넘어, 에이전트가 복잡한 작업을 수행하는 시스템 통합 및 자동화 방향으로 강력하게 이동하고 있습니다. 특히, 에이전트의 지능을 높이기 위해 외부 도구 연동, 장기 기억, 그리고 다양한 데이터(멀티모달, 웹 등)를 구조화하여 활용하는 능력이 핵심 동력입니다. 기술적으로는 모델을 로컬 및 엣지 환경에서 효율적으로 구동하는 경량화 및 배포 최적화와, 개발 전 과정에 걸쳐 시스템의 신뢰성을 검증하는 평가 및 보안 강화가 중요한 축을 이루고 있습니다.",
   "overall_en": "The overall trajectory of AI open source is moving toward sophisticated, integrated systems capable of executing complex, multi-step tasks. Key trends emphasize the development of autonomous agents that can interact with diverse environments, from web browsing to application control, while integrating external tools and long-term memory. Furthermore, there is a strong focus on operationalizing these advanced models, evidenced by advancements in MLOps for efficient deployment, enhanced security auditing for AI systems, and the maturation of multimodal capabilities across various domains.",
   "trending_topics": [
     "mcp",

@@ -25,8 +25,9 @@ STOP = {"ai", "llm", "machine-learning", "deep-learning", "python", "artificial-
 
 def gen(prompt):
     for _ in range(3):
-        out = llm.complete(prompt, max_tokens=240, temperature=0.3)
-        if out:
+        # 화면은 일반 글자로만 보여 주므로 모델이 섞어 넣은 마크다운 강조(**)는 지운다
+        out = llm.complete(prompt, max_tokens=240, temperature=0.3).replace("**", "")
+        if out.strip():
             return " ".join(out.split())
     return None
 
