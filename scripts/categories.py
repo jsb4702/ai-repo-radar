@@ -242,34 +242,61 @@ def classify(topics, description, language=None):
     return FALLBACK
 
 
-# ---- CAD·3D 전용 수집 규칙 ---------------------------------------------
-# 이 분야는 토픽을 안 다는 repo 가 많고(2026-12-12 실측: FreeCAD 34개 중 10개), 상용 CAD
-# 이름을 내건 가짜 설치 repo 도 많아서 두 가지를 따로 둔다.
+# ---- 이름·설명 검색 결과를 받을 카테고리 --------------------------------
+# CAD·3D 는 토픽을 안 다는 repo 가 많아(2026-12-12 실측: FreeCAD 34개 중 10개) SEED_PHRASES 로
+# 이름·설명도 검색한다. 검색이 느슨하므로 여기 적힌 카테고리로 분류된 것만 받는다.
 DESIGN_CATEGORIES = {"CAD", "3D-Modeling"}
 
-# 가짜 설치 repo 가 다는 토픽. crack-propagation·crack-detection 같은 정상 토픽은 안 걸린다.
-_FAKE_TOPIC = re.compile(
-    r"^(how-to-(install|setup|download|get)-|guide-setup-|download-)|(^|-)(keygen|full-installer)($|-)"
-    r"|(^|-)crack(ed)?($|-(19|20)\d\d$)")
+
+# ---- 가짜 설치·복제 의심 repo 제외 (전 카테고리) --------------------------
+# crack-propagation·crack-detection 같은 정상 토픽은 안 걸린다.
+_CRACK_TOPIC = re.compile(r"(^|-)(crack(ed)?|keygen)($|-(19|20)\d\d$)")
+_INSTALL_TOPIC = re.compile(
+    r"^(how-to-(install|setup|download|get)-|guide-setup-|download-)|(^|-)full-installer($|-)")
 # 이름+출생연도 꼴 계정 — 같은 날 여러 개 만들어져 소스 없는 애드온 zip 만 올리는 유형
 _THROWAWAY_OWNER = re.compile(r"^[a-z]{6,}19[5-9]\d$")
 
 
 def looks_fake(repo, age_days):
-    """가짜 설치·크랙 유포로 보이는 repo 면 True. repo 는 GitHub Search 응답 원본.
+    """가짜 설치 페이지·크랙·복제 유포로 의심되는 repo 면 True. repo 는 GitHub Search 응답 원본.
 
-    2026-12-12 실측 특징: 만든 지 얼마 안 됐고, 소스가 없거나(None) HTML 한 장이고,
-    별은 100개 안팎인데 fork 가 거의 없다(README 에 'PowerShell Setup' 버튼만 있음).
-    정상 신규 repo 는 fork 가 별의 4% 를 넘는 편이라 그 아래만 거른다.
+    2026-12-12 실측(7,000여 개 중 250여 개 확인)에서 의심 repo 는 별이 50~450개인데도
+    fork 3개 이하, 열린 이슈 0개였다. 같은 시기 정상 repo 는 이슈가 있거나 fork 가 4개
+    이상이라, 이 "반응 없음"을 기준으로 삼고 소스 유무·나이·토픽과 겹칠 때만 뺀다.
     """
-    if any(_FAKE_TOPIC.search(t) for t in (repo.get("topics") or [])):
+    stars, forks = repo.get("stargazers_count", 0), repo.get("forks_count", 0)
+    no_reaction = forks <= 3 and forks < 0.04 * stars and not repo.get("open_issues_count", 0)
+    no_source = repo.get("language") in (None, "HTML")
+    topics = repo.get("topics") or []
+
+    if any(_CRACK_TOPIC.search(t) for t in topics) and (no_source or no_reaction):
         return True
-    if repo.get("language") not in (None, "HTML") or age_days > 180:
-        return False
-    owner = (repo.get("full_name") or "").split("/")[0].lower()
-    if _THROWAWAY_OWNER.match(owner):
+    if any(_INSTALL_TOPIC.search(t) for t in topics) and no_reaction:
         return True
-    return repo.get("forks_count", 0) < 0.04 * repo.get("stargazers_count", 0)
+    if no_source and age_days <= 180:
+        owner = (repo.get("full_name") or "").split("/")[0].lower()
+        return no_reaction or bool(_THROWAWAY_OWNER.match(owner))
+    return False
+
+
+def find_clones(repos):
+    """같은 설명을 여러 계정이 베껴 올린 복제 repo 이름 집합. repos = [(원본 응답, age_days), ...]
+
+    2026-12-12 실측: 설명 앞 60자가 같은 계정이 3개 이상이면 전부 복제 무리였고(최대 계정
+    65개·repo 115개), 정상 repo 끼리는 2개까지였다. fork 수를 부풀린 것도 있어 looks_fake()
+    로는 못 잡는다. 원본이 섞여 있을 수 있어 1년 넘었거나 열린 이슈가 있는 것은 남긴다.
+    """
+    groups = {}
+    for repo, age_days in repos:
+        desc = " ".join((repo.get("description") or "").lower().split())
+        if len(desc) >= 30:
+            groups.setdefault(desc[:60], []).append((repo, age_days))
+    clones = set()
+    for members in groups.values():
+        if len({r["full_name"].split("/")[0].lower() for r, _ in members}) >= 3:
+            clones |= {r["full_name"] for r, age in members
+                       if age <= 365 and not r.get("open_issues_count", 0)}
+    return clones
 
 
 # 수집용 시드 쿼리 (GitHub Search q에 던질 topic) — 풀 실행 시 사용

@@ -26,7 +26,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 from categories import (DESIGN_CATEGORIES, SEED_PHRASES, SEED_TOPICS, classify,
-                        looks_fake)
+                        find_clones, looks_fake)
 
 # ---- 설정 -------------------------------------------------------------
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -174,7 +174,8 @@ def main():
     print(f"수집 시작: 최근 {RECENT_DAYS}일(push>={since}), stars>={MIN_STARS}, topics={len(SEED_TOPICS)}개, 문구={len(SEED_PHRASES)}개")
 
     seen = {}  # full_name -> record (dedupe)
-    fakes = set()  # CAD·3D 쪽에서 가짜 설치 repo 로 의심돼 뺀 것 (로그용)
+    fakes = set()  # 가짜 설치로 의심돼 뺀 것
+    originals = {}  # full_name -> (응답 원본, age_days) — 복제 무리 판정용, fakes 도 포함
     seeds = [("topic", t) for t in SEED_TOPICS] + [("문구", p) for p in SEED_PHRASES]
     for kind, seed in seeds:
         print(f"[{kind}] {seed} ...", end="", flush=True)
@@ -189,7 +190,8 @@ def main():
             category = classify(r.get("topics"), r.get("description"), r.get("language"))
             if kind == "문구" and category not in DESIGN_CATEGORIES:
                 continue
-            if category in DESIGN_CATEGORIES and looks_fake(r, age_days):
+            originals[fn] = (r, age_days)
+            if looks_fake(r, age_days):
                 fakes.add(fn)
                 continue
             score, reasons = prod_score(r)
@@ -217,8 +219,12 @@ def main():
             added += 1
         print(f" +{added} (누적 {len(seen)})")
         time.sleep(SLEEP_SEC)
-    if fakes:
-        print(f"가짜 설치 의심 repo 제외: {len(fakes)}개 — {', '.join(sorted(fakes))}")
+    clones = find_clones(originals.values()) - fakes
+    for fn in clones:
+        seen.pop(fn, None)
+    for label, names in (("가짜 설치", fakes), ("복제", clones)):
+        if names:
+            print(f"{label} 의심 repo 제외: {len(names)}개 — {', '.join(sorted(names))}")
 
     # ── 기존 요약 보존(merge) ── fetch는 통째 덮어쓰므로, 이미 만든 한글요약을
     # 같은 repo에 그대로 이어붙인다. 새 repo만 summary_ko=None → 다음 summarize가 채움.

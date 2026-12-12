@@ -36,8 +36,9 @@ Security · CAD · 3D-Modeling · MCP · Browser · Agent · RAG · Fine-tuning 
 Code-AI · Robotics · RL · Vision · Audio-Speech · NLP · Eval · MLOps · Dataset · Prompt ·
 LLM · Learning · Framework
 
-CAD·3D-Modeling 은 토픽 검색에 더해 이름·설명 문구 검색(`SEED_PHRASES`)으로도 모으고,
-상용 CAD 이름을 내건 가짜 설치 의심 repo 는 `looks_fake()` 로 뺀다(`categories.py`).
+CAD·3D-Modeling 은 토픽 검색에 더해 이름·설명 문구 검색(`SEED_PHRASES`)으로도 모은다.
+가짜 설치 페이지·크랙 유포로 의심되는 repo(`looks_fake()`)와 같은 설명을 여러 계정이 베껴
+올린 repo(`find_clones()`)는 전 카테고리에서 빼고, 뺀 목록은 수집 로그에 남긴다(`categories.py`).
 
 ## 점수(prod_score) 산식
 유지보수 최신성(40) + 라이선스(20) + 인기 로그스케일(25) + 문서/메타(15). archived = 0.
