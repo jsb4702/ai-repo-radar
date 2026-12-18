@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-17T22:16:04.599086+00:00",
+  "generated_at": "2026-12-18T22:15:46.278675+00:00",
   "categories": {
     "MCP": {
-      "count": 1060,
-      "summary": "AI 에이전트가 앱 동작부터 웹 자동화, 네이티브 바이너리 분석까지 광범위한 환경에서 실제 작업을 수행하는 방향으로 발전하고 있습니다. 또한, 이러한 에이전트의 성능 최적화나 다양한 모델을 통합하는 크로스 플랫폼 지원, 그리고 코드베이스와 문서를 지식 그래프로 구조화하는 방향으로도 초점이 맞춰지고 있습니다.",
-      "summary_en": "The area is trending towards developing sophisticated AI agents capable of performing complex tasks across various digital environments, including web automation, application reverse engineering, and cross-platform desktop assistance. There is a focus on building infrastructure to manage and enhance these agents, such as knowledge graph creation and specialized frameworks for different modalities like video rendering. Furthermore, the scope extends to integrating physical sensing capabilities, as seen with tools monitoring real-time spatial and biometric data.",
+      "count": 1065,
+      "summary": "AI 에이전트의 활용 범위가 단순한 텍스트 생성을 넘어 앱 동작, 웹 자동화, 네이티브 바이너리 분석 등 실제 시스템 상호작용 영역으로 확장되고 있습니다. 또한, 이러한 에이전트들이 다양한 모델과 플랫폼을 통합하고, 코드베이스나 웹 정보를 지식 그래프 형태로 구조화하여 활용하는 방향으로 발전하고 있습니다.",
+      "summary_en": "The area is trending towards developing sophisticated AI agents capable of performing complex, multi-step tasks across various environments, including web automation, application interaction, and system-level analysis. Key themes involve integrating these agents with diverse models and providing structured frameworks for managing their operations and accessing knowledge. Furthermore, there is an emerging focus on specialized utility tools, such as advanced scraping and real-time environmental sensing.",
       "keywords": [
         "mcp",
         "mcp-server",
@@ -22,9 +22,9 @@
       ]
     },
     "Agent": {
-      "count": 788,
-      "summary": "에이전트 개발은 단순한 기능 구현을 넘어, 복잡한 작업의 워크플로우를 구축하고 배포하는 방향으로 진화하고 있다. 이를 위해 다양한 기능을 플러그인 형태로 확장하거나, 장기적인 맥락 유지 및 세션 관리가 중요하게 다루어지고 있다. 또한, 에이전트가 생성한 결과물(코드 등)을 검토하고 실제 환경에 안전하게 적용하는 개발 및 검증 단계가 핵심 요소로 부상하고 있다.",
-      "summary_en": "The area is trending towards comprehensive platforms and frameworks that facilitate the building, management, and deployment of complex AI agent workflows. Key themes include integrating agent capabilities with specific skills, such as coding, web browsing, and visual planning, alongside robust mechanisms for managing long-term memory and context across sessions. Furthermore, there is a focus on tooling that supports the entire lifecycle, from initial development and execution to code review and safe deployment.",
+      "count": 790,
+      "summary": "에이전트 개발은 단순한 기능 구현을 넘어, 플러그인이나 워크플로우를 통해 다양한 기능을 확장하고 복잡한 작업을 체계적으로 관리하는 방향으로 발전하고 있다. 또한, 에이전트가 생성한 결과물(코드 등)을 검토하고 안전하게 배포하는 과정이나, 장기적인 작업 수행을 위한 맥락 유지 및 기억 기능이 중요하게 부각되고 있다.",
+      "summary_en": "The area is trending towards comprehensive frameworks and platforms that facilitate the building, management, and deployment of complex AI agent workflows. Key emerging themes include integrating specialized skills like web browsing and artistic sense into agents, and enhancing agent capabilities through persistent memory and structured context management. Furthermore, there is a strong focus on practical application, encompassing code generation, review, and the combination of RAG with agentic processes.",
       "keywords": [
         "ai-agents",
         "claude-code",
@@ -42,9 +42,9 @@
       ]
     },
     "3D-Modeling": {
-      "count": 765,
-      "summary": "AI를 활용하여 이미지나 텍스트 프롬프트로부터 3D 모델을 생성하거나, 기존 3D 툴(블렌더 등)을 AI로 제어하는 방향으로 발전하고 있다. 또한, 웹 기반 환경(Three.js, WebGPU)에서의 3D 콘텐츠 구현과, 3D 프린팅을 위한 최적화된 출력 및 제어 기술이 중요하게 다루어지고 있다. 전반적으로 AI 기반의 생성과 웹/실제 물리적 구현(프린팅, 로봇)으로의 연결성이 강화되는 추세이다.",
-      "summary_en": "The area is trending towards integrating AI and image inputs to generate or control 3D models, with tools supporting image-to-3D and prompt-based creation. Significant focus is also placed on optimizing and deploying these models across various platforms, including web engines and specialized 3D rendering techniques like Gaussian splatting. Furthermore, practical applications extend into hardware control, such as 3D printing firmware and robotic design.",
+      "count": 768,
+      "summary": "AI 모델을 활용하여 텍스트나 이미지로부터 3D 모델을 생성하거나, 기존 3D 환경을 제어하는 방향으로 발전하고 있습니다. 또한, 생성된 3D 데이터를 웹 환경에서 구동하거나(Three.js, WebGPU), 실제 물리적 출력(3D 프린팅, 로봇 설계)에 적용하는 실용적인 활용 사례가 두드러지고 있습니다.",
+      "summary_en": "The field is increasingly integrating AI capabilities, enabling 3D model generation from images or text prompts, and allowing programmatic control within established tools like Blender. Furthermore, there is a strong focus on optimizing and deploying 3D assets for web and physical applications, evidenced by web graphics engines and specialized model optimization libraries. Practical applications are also emerging in areas like 3D reconstruction from streaming environments and specialized hardware control, such as 3D printing firmware.",
       "keywords": [
         "blender",
         "3d",
@@ -61,37 +61,17 @@
         "playcanvas/engine"
       ]
     },
-    "CAD": {
-      "count": 521,
-      "summary": "오픈소스 CAD 분야는 무료 및 오픈소스 기반의 3D 모델링 도구 개발에 집중하고 있으며, 특히 Rust와 같은 특정 언어를 활용한 네이티브 애플리케이션 구현이 두드러집니다. 또한, 텍스트 입력만으로 CAD 모델을 생성하거나(text-to-cad), AI 에이전트와 연동하여 설계 과정을 자동화하는 방향으로 기술적 흐름이 가속화되고 있습니다.",
-      "summary_en": "The area is trending towards integrating AI capabilities, particularly text-to-CAD generation, into design workflows. There is a notable focus on building robust, modern, and often Rust-based, open-source applications for parametric and direct 3D modeling. Furthermore, the ecosystem is developing web and command-line tools to enhance accessibility and integration across different platforms.",
-      "keywords": [
-        "cad",
-        "3d-modeling",
-        "bim",
-        "3d",
-        "rendering",
-        "3d-printing"
-      ],
-      "top": [
-        "FreeCAD/FreeCAD",
-        "wrong-nebula/sculta",
-        "earthtojake/text-to-cad",
-        "pascalorg/editor",
-        "tangency-labs/solidcraft"
-      ]
-    },
     "Vision": {
-      "count": 511,
-      "summary": "최근 비전 분야는 노드 기반의 모듈화된 인터페이스를 통해 복잡한 모델 구동을 용이하게 하고 있으며, 객체 탐지 및 실시간 스트리밍 처리에 대한 수요가 높습니다. 또한, 단순히 이미지 생성에 머무르지 않고 문서 처리, 영상 생성, 그리고 실제 환경에서의 실시간 객체 탐지까지 전방위적인 응용 분야로 확장되는 추세입니다.",
-      "summary_en": "The field is trending towards highly modular and user-friendly interfaces for complex generative models, exemplified by node-based GUIs. There is a strong focus on practical, real-time applications, covering object detection, video processing, and edge device deployment. Furthermore, the ecosystem supports comprehensive data handling, ranging from document digitization to structured format conversion.",
+      "count": 518,
+      "summary": "최근 Vision 분야는 노드 기반의 모듈화된 인터페이스를 통해 복잡한 모델 구동 환경을 구축하는 방향으로 발전하고 있습니다. 또한, 단순한 이미지 처리를 넘어 실시간 스트리밍 환경에서의 객체 탐지 및 다양한 미디어(이미지, 비디오) 생성 기능이 핵심적인 트렌드로 부상하고 있습니다.",
+      "summary_en": "The field is moving towards highly modular and user-friendly interfaces for complex generative models, exemplified by node-based GUIs. Core functionalities remain centered on established computer vision tasks like object detection and image processing, while there is a strong emphasis on real-time, cross-platform media handling. Furthermore, the ecosystem supports practical applications ranging from document digitization to integrated surveillance systems.",
       "keywords": [
         "computer-vision",
         "object-detection",
         "stable-diffusion",
+        "video-generation",
         "comfyui",
-        "diffusion-models",
-        "video-generation"
+        "diffusion-models"
       ],
       "top": [
         "Comfy-Org/ComfyUI",
@@ -101,10 +81,30 @@
         "ultralytics/ultralytics"
       ]
     },
+    "CAD": {
+      "count": 517,
+      "summary": "오픈소스 CAD 분야는 무료 및 오픈소스 기반의 다중 플랫폼 파라메트릭 모델링 기능 강화에 집중하고 있습니다. 특히, 텍스트 입력이나 AI 에이전트를 활용하여 CAD 모델을 생성하거나 지원하는 방향으로 기술이 발전하고 있습니다. 또한, Rust와 같은 특정 언어로 구현되거나 웹 기반으로 접근성을 높이는 경향이 두드러집니다.",
+      "summary_en": "The area is trending towards integrating AI capabilities, particularly text-to-CAD functionality, into design workflows. There is a noticeable focus on building robust, modern applications using languages like Rust for parametric and 3D modeling. Furthermore, the ecosystem is developing web-based and command-line tools alongside traditional parametric modeling features.",
+      "keywords": [
+        "cad",
+        "3d-modeling",
+        "bim",
+        "3d",
+        "3d-printing",
+        "rendering"
+      ],
+      "top": [
+        "FreeCAD/FreeCAD",
+        "wrong-nebula/sculta",
+        "earthtojake/text-to-cad",
+        "pascalorg/editor",
+        "tangency-labs/solidcraft"
+      ]
+    },
     "Security": {
-      "count": 504,
-      "summary": "AI를 활용하여 애플리케이션, 웹, API 등 다양한 영역에서 취약점을 능동적으로 탐지하고 공격을 수행하는 도구들이 주목받고 있습니다. 특히, AI 에이전트 자체의 작동 방식이나 프롬프트의 취약점을 검증하고 감사하는 방향으로 보안 검증 범위가 확장되고 있습니다. 전반적으로 AI 기반의 자동화된 침투 테스트 및 보안 리스크 검증 기술이 핵심 트렌드로 부상하고 있습니다.",
-      "summary_en": "The field is heavily focused on leveraging AI for automated security testing, including penetration testing of web applications and APIs. A significant emerging theme is the auditing and vulnerability assessment of AI agents themselves, covering their skills and operational integrity. Furthermore, there is a growing emphasis on testing the security of AI inputs and outputs, such as prompts and model contexts.",
+      "count": 505,
+      "summary": "AI를 활용하여 소프트웨어 및 애플리케이션의 취약점을 능동적으로 찾아내고 공격하는 자동화된 테스트 및 검증 도구들이 핵심 트렌드이다. 또한, AI 에이전트 자체의 보안성이나 프롬프트 기반 시스템의 취약점을 감사하고 검증하는 영역에 대한 관심이 높아지고 있다. 더불어, 데이터 전반에서 민감 정보를 탐지하고 비식별화하는 데이터 프라이버시 기술의 중요성도 함께 부각되고 있다.",
+      "summary_en": "The security area is heavily focused on leveraging AI for automated vulnerability detection and penetration testing across web applications and APIs. A significant emerging theme is the auditing and testing of AI agents themselves, including checking their operational integrity and identifying security risks within their skills. Furthermore, there is a growing emphasis on securing data by implementing frameworks for sensitive information detection and de-identification.",
       "keywords": [
         "ai-security",
         "ai-agents",
@@ -121,30 +121,10 @@
         "elementalsouls/Claude-BugHunter"
       ]
     },
-    "Audio-Speech": {
-      "count": 343,
-      "summary": "오디오-음성 분야는 고성능의 음성 인식(STT) 기술을 로컬 환경이나 다양한 플랫폼에서 효율적으로 구동하는 방향으로 발전하고 있습니다. 또한, 단순 인식 기능을 넘어 음성 복제, 다국어 번역 및 더빙, 그리고 자동화된 콘텐츠 생성 워크플로우를 통합하는 방향으로 확장되고 있습니다.",
-      "summary_en": "The field is trending towards highly efficient, local, and privacy-preserving implementations of core speech tasks, such as transcription and voice processing. There is a strong focus on expanding capabilities beyond basic recognition to include advanced features like speaker diarization, multi-language dubbing, and automated video content generation. Furthermore, the development points toward building comprehensive, deployable frameworks for building local AI agents.",
-      "keywords": [
-        "text-to-speech",
-        "speech-recognition",
-        "speech-to-text",
-        "tts",
-        "asr",
-        "whisper"
-      ],
-      "top": [
-        "harry0703/MoneyPrinterTurbo",
-        "debpalash/VoiceStudio",
-        "ggml-org/whisper.cpp",
-        "Zackriya-Solutions/meetily",
-        "SYSTRAN/faster-whisper"
-      ]
-    },
     "Robotics": {
-      "count": 341,
-      "summary": "로보틱스 분야는 차량 및 무인 이동체 제어와 같은 실제 물리 시스템 제어에 초점을 맞추고 있으며, 이를 위해 고성능 시뮬레이션 환경과 다양한 데이터를 활용하는 경향이 뚜렷합니다. 또한, 강화 학습 알고리즘 구현, 공간 컴퓨터 비전, 그리고 복잡한 데이터를 시각화하고 관리하는 인프라 기술의 중요성이 부각되고 있습니다.",
-      "summary_en": "The field is heavily focused on developing robust simulation environments for training and testing, particularly for autonomous vehicle and aerial control. There is a strong emphasis on leveraging large-scale datasets and advanced AI techniques, such as diffusion models and geometric computer vision, to power these systems. Furthermore, the trend points towards comprehensive tooling for data management, visualization, and the deployment of complex, multi-modal robotic operations.",
+      "count": 343,
+      "summary": "로보틱스 분야는 실제 물리 환경을 모사하는 시뮬레이터와 다양한 데이터를 활용하는 추세가 두드러집니다. 특히 자율주행 및 무인 이동체 제어와 같은 실제 구동체 제어와 더불어, 고성능 데이터 처리 및 시각화 도구의 중요성이 커지고 있습니다.",
+      "summary_en": "The field is heavily focused on simulation and realistic data handling, utilizing tools for physics simulation, large-scale datasets, and specialized visualization. Key directions include developing comprehensive operating systems for various platforms, such as vehicles and aerial/ground robots, alongside advanced AI techniques for perception and generation.",
       "keywords": [
         "robotics",
         "embodied-ai",
@@ -161,10 +141,30 @@
         "ArduPilot/ardupilot"
       ]
     },
+    "Audio-Speech": {
+      "count": 339,
+      "summary": "오디오-음성 분야는 음성 인식의 효율성과 로컬 구동 환경을 강화하는 방향으로 발전하고 있으며, 이를 기반으로 다국어 콘텐츠 제작, 음성 복제, 그리고 영상에 통합하는 자동화 워크플로우 구축에 초점이 맞춰지고 있다. 특히 개인정보 보호를 고려한 오프라인 구동 기능과 다양한 플랫폼 지원이 중요한 흐름을 보이고 있다.",
+      "summary_en": "The field is trending toward highly accessible, localized, and efficient audio processing, with a strong emphasis on offline capabilities for privacy and reliability. Key developments include advanced speech recognition that provides granular details like word-level timing and speaker separation, alongside robust tools for multi-lingual content creation such as dubbing and video translation. Furthermore, the focus is on building comprehensive, customizable AI agents and workflows using open-source frameworks.",
+      "keywords": [
+        "text-to-speech",
+        "speech-recognition",
+        "speech-to-text",
+        "tts",
+        "asr",
+        "whisper"
+      ],
+      "top": [
+        "harry0703/MoneyPrinterTurbo",
+        "debpalash/VoiceStudio",
+        "ggml-org/whisper.cpp",
+        "Zackriya-Solutions/meetily",
+        "SYSTRAN/faster-whisper"
+      ]
+    },
     "Browser": {
-      "count": 274,
-      "summary": "웹 상호작용의 핵심 기능이 데이터 추출 및 자동화에 집중되고 있으며, 특히 AI 에이전트가 웹에서 복잡한 작업을 수행하도록 지원하는 헤드리스 브라우저와 자동화 프레임워크가 주목받고 있습니다. 또한, 단순 크롤링을 넘어 웹사이트의 콘텐츠 변화를 모니터링하거나 봇 탐지를 우회하는 등, 실제 사용자처럼 웹을 탐색하고 상호작용하는 수준으로 발전하고 있습니다.",
-      "summary_en": "The area is trending towards integrating advanced automation and AI capabilities directly into browser interactions. There is a strong focus on building tools for complex web data extraction, including content monitoring and site cloning. Furthermore, the development emphasizes headless and stealth browsing environments to support sophisticated web agents and testing.",
+      "count": 271,
+      "summary": "웹 데이터 추출 및 자동화 영역에서 AI 에이전트의 활용이 두드러지게 증가하고 있으며, 이를 위해 헤드리스 브라우저를 활용하는 경향이 강합니다. 또한, 단순 크롤링을 넘어 웹사이트의 콘텐츠 변화 감지나 봇 탐지 회피 등 보다 고도화된 상호작용 및 모니터링 기능이 중요하게 다루어지고 있습니다.",
+      "summary_en": "The area is heavily focused on advanced web interaction, moving beyond simple scraping to include complex data extraction and automation. A significant emerging theme is the integration of AI agents, which utilize headless browsers for tasks like cloning websites or performing job applications. Furthermore, there is a strong emphasis on robust, reliable tooling for testing, monitoring content changes, and bypassing detection mechanisms.",
       "keywords": [
         "web-scraping",
         "browser-automation",
@@ -182,9 +182,9 @@
       ]
     },
     "Code-AI": {
-      "count": 268,
-      "summary": "AI 코딩 지원은 단순한 코드 생성을 넘어, 스펙 기반의 개발 시작부터 실제 명령어 실행 및 복잡한 시스템 구축까지 전 과정을 자동화하는 에이전트 및 도구 개발로 진화하고 있습니다. 또한, 다양한 AI 모델과 외부 시스템(UI/UX, 클라우드 환경 등)을 유연하게 연결하고 관리하는 범용적인 인터페이스 및 스킬 통합의 중요성이 커지고 있습니다.",
-      "summary_en": "The area is moving toward sophisticated AI agents capable of executing complex development tasks, such as automatically fixing issues or providing comprehensive development assistance. There is a strong focus on building versatile tooling, including universal AI clients, skill/plugin repositories, and frameworks that manage interactions across various models. Furthermore, the trend shows an emphasis on improving development workflows by providing specialized tools for architecture visualization, specification-based development, and optimizing resource usage like LLM tokens.",
+      "count": 265,
+      "summary": "AI 코딩 지원은 단순한 코드 생성을 넘어, 에이전트 기반의 자동화된 개발 작업 수행과 복잡한 시스템 설계 지원으로 진화하고 있다. 또한, 개발 워크플로우 전반에 걸쳐 다양한 AI 모델과 기능을 통합하고, 효율적인 사용을 위한 프록시 및 스킬 관리 체계가 중요하게 부각되고 있다.",
+      "summary_en": "The area is trending towards developing sophisticated AI agents capable of executing complex development tasks, such as fixing issues or building entire systems. There is a strong focus on creating versatile tooling, including universal AI clients, skill/plugin repositories, and proxies to manage interactions with various large language models. Furthermore, the ecosystem is maturing by providing specialized frameworks for specific development concerns, like microservices or interactive data exploration.",
       "keywords": [
         "code-generation",
         "copilot",
@@ -202,16 +202,16 @@
       ]
     },
     "MLOps": {
-      "count": 248,
-      "summary": "MLOps는 대규모 언어 모델(LLM)의 고성능 추론 및 서빙에 초점을 맞추고 있으며, 이를 위해 다양한 최적화 엔진과 게이트웨이 구축이 중요해지고 있다. 또한, 워크플로우 관리 측면에서는 쿠버네티스 기반의 오케스트레이션과 데이터 자산 관리를 통합하는 방향으로 발전하고 있다. 전반적으로 모델 학습부터 배포, 운영에 이르기까지 전 과정의 효율성과 최적화가 핵심 흐름을 이룬다.",
-      "summary_en": "The focus is heavily on optimizing and serving large models, evidenced by high-performance inference engines and techniques for efficient model deployment. Workflow management is maturing with dedicated platforms for defining, scheduling, and orchestrating complex data and ML pipelines, often within containerized environments. Furthermore, there is a strong trend toward model compilation and abstraction layers to ensure efficient execution across diverse hardware and industrial settings.",
+      "count": 252,
+      "summary": "MLOps는 고성능 추론 및 서빙을 위한 엔진 개발과 모델 최적화에 집중하고 있으며, 이를 쿠버네티스와 같은 표준 인프라 위에서 워크플로우로 통합하고 있습니다. 또한, 모델을 다양한 환경에 연결하는 게이트웨이 구축과 모델을 컴파일하여 배포하는 과정의 효율화가 핵심 흐름으로 부상하고 있습니다.",
+      "summary_en": "The trend points toward optimizing the deployment and serving of large models, evidenced by high-performance inference engines and specialized hardware acceleration tools. There is a strong focus on robust orchestration, moving beyond simple scheduling to comprehensive data asset management and workflow execution within containerized environments. Furthermore, the ecosystem emphasizes making large-scale AI accessible and efficient through model compilation and resource optimization techniques.",
       "keywords": [
         "mlops",
         "quantization",
         "cuda",
         "llm-gateway",
-        "gpu",
-        "inference"
+        "llm-inference",
+        "gpu"
       ],
       "top": [
         "vllm-project/vllm",
@@ -222,14 +222,14 @@
       ]
     },
     "NLP": {
-      "count": 210,
-      "summary": "최근 NLP 분야는 여러 플랫폼의 정보를 종합하고 비정형 텍스트에서 구조화된 정보를 추출하는 방향으로 발전하고 있습니다. 또한, 단순한 처리 기능을 넘어 여러 에이전트가 협력하거나 대화 자동화를 구현하는 복합적인 시스템 구축에 초점이 맞춰지고 있습니다.",
-      "summary_en": "The field is moving towards building complex systems that automate interactions, evidenced by multi-agent frameworks and conversational AI platforms. A key focus is enhancing the ability to extract structured data from diverse, unstructured text sources using LLMs. Furthermore, there is a continued emphasis on providing robust, multi-lingual, and platform-agnostic processing capabilities.",
+      "count": 212,
+      "summary": "최근 NLP 분야는 여러 플랫폼의 정보를 종합하고 비정형 텍스트에서 구조화된 정보를 추출하는 방향으로 발전하고 있습니다. 또한, 단순한 처리 기능을 넘어 여러 에이전트들이 협력하거나 대화 자동화를 구현하는 복합적인 시스템 구축에 초점이 맞춰지고 있습니다.",
+      "summary_en": "The field is moving towards building sophisticated, multi-agent systems capable of automating complex interactions, particularly in dialogue and task execution. Key technical directions involve enhancing the extraction of structured data from diverse, unstructured text sources using LLMs, alongside providing comprehensive support for multiple languages. Furthermore, there is a growing focus on integrating these NLP capabilities into broader agentic workflows.",
       "keywords": [
         "natural-language-processing",
         "data-science",
-        "transformers",
         "large-language-models",
+        "transformers",
         "named-entity-recognition",
         "spacy"
       ],
@@ -241,30 +241,10 @@
         "explosion/spaCy"
       ]
     },
-    "Fine-tuning": {
-      "count": 201,
-      "summary": "다양한 모델과 작업에 대해 효율적인 파인튜닝 기법을 적용하는 것이 핵심 흐름이며, 특히 PEFT와 같은 경량화 기법을 활용하여 접근성을 높이고 있습니다. 또한, 로컬 환경이나 저사양 GPU에서도 대규모 모델을 구동하고 학습할 수 있도록 하는 배포 및 최적화 측면의 관심이 높아지고 있습니다.",
-      "summary_en": "The area is trending towards providing efficient and accessible methods for fine-tuning various large models, often emphasizing parameter-efficient techniques and local execution. There is a clear focus on tooling and frameworks that streamline the entire lifecycle, from training to deployment, including API compatibility. Furthermore, the scope is broadening beyond text to encompass multimodal capabilities like speech generation.",
-      "keywords": [
-        "lora",
-        "fine-tuning",
-        "generative-ai",
-        "transformers",
-        "reinforcement-learning",
-        "stable-diffusion"
-      ],
-      "top": [
-        "unslothai/unsloth",
-        "hiyouga/LlamaFactory",
-        "ultralytics/yolov5",
-        "lyogavin/airllm",
-        "datawhalechina/self-llm"
-      ]
-    },
     "RAG": {
-      "count": 198,
-      "summary": "RAG 구현은 단순한 검색을 넘어, 그래프 구조를 활용하거나 에이전트의 기억 및 지식 검색 기능을 통합하는 방향으로 발전하고 있습니다. 또한, 다양한 형태의 비정형 데이터(PDF, 이미지 등)를 구조화하고, 이를 고성능 벡터 데이터베이스에 저장하여 활용하는 전처리 및 인프라 구축에 초점이 맞춰지고 있습니다.",
-      "summary_en": "The trend is moving towards integrating structured and semi-structured data sources, utilizing specialized tools for document parsing and OCR to feed knowledge into the system. There is a clear focus on advanced retrieval mechanisms, evidenced by the adoption of vector databases and graph-based architectures for enhanced context management. Furthermore, the development is expanding beyond simple Q&A to encompass agentic capabilities and comprehensive, multi-functional skill sets.",
+      "count": 200,
+      "summary": "RAG 구현은 단순한 검색을 넘어, 그래프 구조를 활용하거나(microsoft/graphrag) 에이전트의 기억 및 지식 통합(volcengine/OpenViking)과 같은 고도화된 컨텍스트 관리 방향으로 진화하고 있다. 또한, 다양한 형태의 비정형 데이터(PDF, 이미지 등)를 구조화하고(PaddleOCR, opendataloader-project/opendataloader-pdf), 이를 기반으로 개인화된 자동화 및 비서 기능(khoj-ai/khoj, srbhr/Resume-Matcher)을 구현하는 경향이 두드러진다.",
+      "summary_en": "The RAG area is moving towards more sophisticated, structured knowledge integration, evidenced by the focus on graph-based systems and dedicated context databases. There is a strong emphasis on robust data ingestion, encompassing specialized tools for converting various document types like PDFs and images into usable formats. Furthermore, the trend points toward building autonomous, agentic applications that utilize retrieved knowledge for complex tasks and personal assistance.",
       "keywords": [
         "rag",
         "embeddings",
@@ -281,10 +261,30 @@
         "HKUDS/LightRAG"
       ]
     },
+    "Fine-tuning": {
+      "count": 197,
+      "summary": "최근의 흐름은 다양한 모델과 작업에 맞춰 효율적인 파인튜닝 기법(PEFT 등)을 적용하고, 이를 로컬 환경이나 저사양 GPU에서도 구동할 수 있도록 경량화 및 사용자 친화적인 인터페이스를 구축하는 방향으로 나아가고 있다. 또한, 단순히 텍스트를 넘어 음성 생성과 같은 멀티모달 영역으로 파인튜닝 적용 범위가 확장되고 있다.",
+      "summary_en": "The trend shows a strong focus on making fine-tuning accessible and efficient, with tools providing user interfaces and simplified workflows for various models. There is a clear emphasis on enabling large model capabilities, such as multi-modal and multilingual tasks, to run effectively on local or constrained hardware. Furthermore, the ecosystem is maturing by offering standardized deployment methods, like OpenAI-compatible APIs, alongside advanced parameter-efficient techniques.",
+      "keywords": [
+        "lora",
+        "fine-tuning",
+        "generative-ai",
+        "reinforcement-learning",
+        "stable-diffusion",
+        "transformers"
+      ],
+      "top": [
+        "unslothai/unsloth",
+        "hiyouga/LlamaFactory",
+        "ultralytics/yolov5",
+        "lyogavin/airllm",
+        "QwenAudio/CosyVoice"
+      ]
+    },
     "LLM": {
       "count": 185,
-      "summary": "LLM 기술은 로컬 환경 구동, 웹 브라우저 실행, 그리고 엣지 디바이스에 최적화된 경량화된 추론 엔진 개발에 집중하고 있습니다. 또한, 단순한 모델 사용을 넘어 다중 에이전트 시스템 구축이나 애플리케이션 통합을 위한 프레임워크 및 보안 검증 도구의 중요성이 부각되고 있습니다.",
-      "summary_en": "The focus is shifting towards enabling LLMs to run efficiently across diverse and constrained hardware environments, including local machines, web browsers, and edge devices. There is a growing emphasis on building complex, multi-agent systems, particularly for specialized domains like finance, alongside tools for integrating LLMs into broader applications. Furthermore, the ecosystem is developing specialized tooling for model deployment, prompt structuring, and security auditing.",
+      "summary": "LLM 기술은 로컬 환경이나 엣지 디바이스와 같은 다양한 하드웨어에서 구동 가능하도록 최적화되고 있으며, 이를 위한 범용 배포 및 추론 엔진 개발이 활발합니다. 또한, 단순한 모델 사용을 넘어 에이전트 기반의 복잡한 작업 수행이나 애플리케이션 통합을 위한 프레임워크 및 도구 개발에 초점이 맞춰지고 있습니다.",
+      "summary_en": "There is a strong focus on enabling the local and edge deployment of large language models across various hardware, utilizing specialized engines and compilation tools. Furthermore, the ecosystem is developing sophisticated applications, ranging from multi-agent financial trading to autonomous hacking agents, while also providing tools for easier integration and management of LLM capabilities.",
       "keywords": [
         "large-language-models",
         "transformers",
@@ -302,9 +302,9 @@
       ]
     },
     "RL": {
-      "count": 167,
-      "summary": "강화학습 분야는 분산 런타임 및 에이전트 훈련 도구의 발전과 함께, 실제 응용 분야인 금융 및 트레이딩 영역으로의 확장이 두드러집니다. 또한, 표준화된 환경 제공과 모델 배포/관리 플랫폼을 활용하여 연구와 실제 서비스 적용을 통합하는 방향으로 진화하고 있습니다.",
-      "summary_en": "The field is trending towards building comprehensive, scalable platforms for AI development, encompassing distributed runtimes and model management. There is a clear focus on developing sophisticated AI agents and specialized applications, particularly within the finance domain. Furthermore, the ecosystem is standardizing environments and exploring advanced techniques for training and deploying these complex models.",
+      "count": 168,
+      "summary": "강화학습 분야는 분산 런타임과 표준화된 환경 제공을 통해 실제 워크로드 가속화에 집중하고 있으며, 특히 에이전트 개발 및 운영을 위한 통합 플랫폼과 도구 모음의 중요성이 부각되고 있다. 또한, 금융 및 물리 시뮬레이션과 같은 특정 도메인에 특화된 응용 분야로의 확장이 두드러지게 나타나고 있다.",
+      "summary_en": "The field is moving towards robust, scalable infrastructure for deploying and training AI agents, evidenced by distributed runtimes and dedicated agent toolkits. There is a strong focus on specialized applications, particularly in finance and complex simulations, alongside the standardization of environments for reinforcement learning. Furthermore, the ecosystem is maturing with comprehensive platforms managing the entire lifecycle from training to operation.",
       "keywords": [
         "reinforcement-learning",
         "deep-reinforcement-learning",
@@ -321,10 +321,30 @@
         "Farama-Foundation/Gymnasium"
       ]
     },
+    "Multimodal": {
+      "count": 162,
+      "summary": "멀티모달 분야는 다양한 모달리티(텍스트, 비전, 오디오 등)를 통합하고, 이를 실제 애플리케이션 환경에 효과적으로 배포하는 방향으로 진화하고 있다. 특히, 복잡한 레이아웃이나 영상 분석과 같은 고도화된 인식 작업과 더불어, 모델을 실제 기기나 서비스 환경에서 구동하고 관리하는 플랫폼 및 서빙 기술의 중요성이 커지고 있다.",
+      "summary_en": "The field is moving toward comprehensive frameworks and platforms that support the definition, training, and serving of diverse multimodal models across text, vision, and audio. A significant focus is on advanced application capabilities, including detailed document understanding like OCR and layout analysis, and developing agentic functionality for real-world deployment. Furthermore, there is a clear trend toward optimizing these complex models for efficient on-device execution across various hardware accelerators.",
+      "keywords": [
+        "multimodal",
+        "vision-language-model",
+        "vlm",
+        "large-language-models",
+        "computer-vision",
+        "ocr"
+      ],
+      "top": [
+        "huggingface/transformers",
+        "sgl-project/sglang",
+        "microsoft/unilm",
+        "datalab-to/surya",
+        "JuneYaooo/rea-video"
+      ]
+    },
     "Framework": {
-      "count": 164,
-      "summary": "최신 트렌드는 범용적인 머신러닝 구현을 넘어, 딥러닝 모델의 학습 효율성 향상(예: 다중 GPU 지원)과 실제 애플리케이션 배포에 초점을 맞추고 있습니다. 또한, 양자 컴퓨팅과 같은 새로운 연구 분야를 플랫폼화하고, 개발된 모델을 쉽게 시각화하거나 사용자 인터페이스로 공유하는 도구들이 주목받고 있습니다.",
-      "summary_en": "The framework area is consolidating around comprehensive, accessible tools for building and deploying machine learning models, ranging from general ML libraries to specialized deep learning frameworks. There is a clear trend toward supporting model visualization, efficient multi-GPU training, and creating shareable, user-friendly applications. Furthermore, the inclusion of quantum research platforms and general-purpose scientific languages suggests an expansion into advanced computational domains.",
+      "count": 161,
+      "summary": "프레임워크 분야는 범용적인 머신러닝 구현을 지원하는 라이브러리들이 여전히 핵심을 이루고 있으며, 특히 딥러닝 모델의 학습 및 배포 효율성을 높이는 방향으로 발전하고 있습니다. 또한, 연구 결과물을 실제 사용자가 쉽게 접하고 활용할 수 있도록 애플리케이션 구축 및 모델 시각화 도구들이 중요하게 부상하고 있습니다.",
+      "summary_en": "The area is trending towards comprehensive, production-ready implementations for machine learning, encompassing deep learning frameworks and general ML libraries. There is a notable focus on usability, evidenced by tools for building and sharing ML applications and visualizing models. Furthermore, the inclusion of quantum research platforms and specialized, high-performance computing environments suggests an expansion into advanced computational domains.",
       "keywords": [
         "data-science",
         "tensorflow",
@@ -341,30 +361,10 @@
         "JuliaLang/julia"
       ]
     },
-    "Multimodal": {
-      "count": 162,
-      "summary": "멀티모달 분야는 다양한 모달리티(텍스트, 비전, 오디오 등)를 통합적으로 처리하고, 이를 실제 애플리케이션에 적용하는 방향으로 발전하고 있다. 특히, 모델의 학습 및 추론을 위한 고성능 서빙 프레임워크와 실제 기기에서의 구동 환경 최적화에 초점이 맞춰지고 있다. 나아가, 복잡한 문서 구조 분석이나 에이전트 기능을 통해 실제 사용자 인터페이스와 연동되는 방향으로 활용 범위가 확장되고 있다.",
-      "summary_en": "The area is focusing on developing comprehensive frameworks and platforms to handle and serve diverse multimodal models across text, vision, and audio. Key directions include advanced capabilities for structured data extraction like OCR and layout analysis, alongside the development of agentic systems for complex interactions. Furthermore, there is a strong emphasis on efficient deployment, enabling these models to run on various hardware platforms and integrate into practical applications.",
-      "keywords": [
-        "multimodal",
-        "vision-language-model",
-        "vlm",
-        "computer-vision",
-        "large-language-models",
-        "ocr"
-      ],
-      "top": [
-        "huggingface/transformers",
-        "sgl-project/sglang",
-        "microsoft/unilm",
-        "datalab-to/surya",
-        "JuneYaooo/rea-video"
-      ]
-    },
     "Prompt": {
       "count": 86,
-      "summary": "프롬프트 엔지니어링은 단순한 명령어 작성을 넘어, 특정 목적에 맞는 구조화된 출력 생성이나 복잡한 애플리케이션 개발 전 과정을 지원하는 방향으로 발전하고 있습니다. 또한, AI가 생성한 콘텐츠의 출처를 감추거나(humanizer), 특정 도메인(금융, 소설 등)에 특화된 전문적인 활용 사례를 구축하는 경향이 두드러집니다.",
-      "summary_en": "The area is trending towards developing structured and specialized tools for prompt engineering, supporting everything from application development workflows to content generation across various domains like finance and creative writing. There is a notable focus on refining AI outputs, including techniques to make generated text sound more human and to structure model responses reliably. Furthermore, the trend shows an increasing need for comprehensive management and accessibility of prompts for diverse AI models and languages.",
+      "summary": "프롬프트 엔지니어링은 단순한 텍스트 입력을 넘어, 구조화된 출력 생성, 코드 변환, 그리고 특정 도메인(예: 금융, 장편 소설)에 특화된 애플리케이션 개발 전반으로 확장되고 있다. 또한, AI가 생성한 콘텐츠의 출처를 감추거나 자연스럽게 보이도록 수정하는 후처리 및 검증 기술에 대한 관심도 높아지고 있다. 전반적으로는 프롬프트 관리 및 개발 워크플로우를 통합적으로 지원하는 플랫폼 구축이 주요 흐름을 형성하고 있다.",
+      "summary_en": "The focus is shifting towards developing structured, robust frameworks for building and managing LLM applications, evidenced by tools for prompt flow and application development. There is a clear trend toward enhancing prompt utility, including techniques for generating effective code with minimal tokens and converting entire codebases into prompts. Furthermore, emerging themes involve refining AI output by removing detectable AI artifacts and specializing prompts for complex domains like finance or long-form creative writing.",
       "keywords": [
         "prompt-engineering",
         "claude-code",
@@ -382,9 +382,9 @@
       ]
     },
     "Eval": {
-      "count": 65,
-      "summary": "LLM 애플리케이션의 평가가 단순한 성능 측정에서 벗어나, 추적, 모니터링, 그리고 전 과정 관리가 핵심으로 이동하고 있다. 이를 위해 오픈텔레메트리 기반의 관측 가능성 확보와 함께, 에이전트 개발 및 운영 전 주기를 아우르는 통합 평가 및 검증 플랫폼의 중요성이 커지고 있다.",
-      "summary_en": "The evaluation area is converging on comprehensive platforms that support the entire lifecycle of LLM and AI agent applications. Key themes include robust monitoring, observability, and tracing for production systems, alongside dedicated frameworks for rigorous model and RAG system evaluation. Furthermore, there is a clear trend toward tools that facilitate iterative improvement through automated testing, reflection, and continuous integration.",
+      "count": 67,
+      "summary": "LLM 애플리케이션의 평가 및 검증은 전용 프레임워크와 플랫폼을 통해 체계화되고 있으며, 특히 RAG 시스템과 같은 복잡한 아키텍처에 대한 추적 및 평가 기능이 강화되고 있다. 나아가, 이러한 평가와 테스트는 개발 및 운영 과정 전반에 걸쳐 관측 가능성(Observability) 확보와 연동되어 프로덕션 환경에서의 신뢰성 확보 방향으로 나아가고 있다.",
+      "summary_en": "The area is heavily focused on building comprehensive platforms for evaluating and monitoring LLM applications, providing tools for tracking, testing, and measuring performance across various models and datasets. A significant emerging theme is the integration of observability, with tools providing open-source telemetry and monitoring specifically for generative AI and agent systems in production environments. Furthermore, there is a trend towards automated improvement, incorporating AI-based reflection for optimizing prompts and code.",
       "keywords": [
         "llm-evaluation",
         "benchmark",
@@ -403,8 +403,8 @@
     },
     "Other": {
       "count": 32,
-      "summary": "사용자 정의가 가능한 컴포넌트 기반의 UI 구축과 로컬 환경에서 구동되는 메모리 및 지식 공유 기능이 중요하게 부상하고 있습니다. 또한, AI를 활용하여 프레젠테이션, 애니메이션, 비디오 등 다양한 형태의 콘텐츠를 생성하고 이를 실제 애플리케이션에 통합하는 방향으로 발전하고 있습니다.",
-      "summary_en": "The area is trending towards building highly customizable, AI-powered tools for content and UI generation, ranging from presentations and UI components to video and animations. A significant emerging theme is the focus on local, agent-based systems that facilitate knowledge sharing, long-term memory, and collaborative AI workflows. Furthermore, there is a clear emphasis on practical, engineering-focused applications utilizing generative AI within established cloud and local development environments.",
+      "summary": "사용자 경험을 강화하기 위해 커스터마이징 가능한 UI 컴포넌트 구축과 AI를 활용한 콘텐츠 및 미디어 생성 기능이 결합되는 추세입니다. 또한, 로컬 환경에서 여러 AI 에이전트들이 지식을 공유하고 협업하며 장기 기억을 관리하는 방향으로 발전하고 있습니다.",
+      "summary_en": "The area is trending towards the development of localized, integrated AI capabilities, focusing on building custom user interfaces and managing shared, long-term memory for agents. Emerging themes include the use of AI for content generation across various media, such as presentations, video, and UI elements, alongside the development of specialized local tools for knowledge management and creative output.",
       "keywords": [
         "generative-ai",
         "agent-memory",
@@ -422,9 +422,9 @@
       ]
     },
     "Learning": {
-      "count": 21,
-      "summary": "학습 자료들은 입문부터 종합적인 로드맵 제시를 통해 기초 지식 습득에 초점을 맞추고 있으며, 실제 문제 해결을 위한 데이터 과학 적용 사례와 대회 솔루션 공유가 활발합니다. 또한, 추천 시스템, 지리 공간 분석, 데이터셋 증류, 그리고 클래스 불균형 학습 등 특정 응용 분야와 데이터 처리의 심화 주제들이 주목받고 있습니다.",
-      "summary_en": "The learning area is consolidating comprehensive, structured learning paths covering foundational concepts from basic machine learning to advanced deep learning. There is a strong focus on practical application, evidenced by curated collections for data science, geospatial analysis, and competitive problem-solving. Emerging themes include specialized topics like recommender systems, handling class imbalance, and specific frameworks such as JAX.",
+      "count": 22,
+      "summary": "학습 자료는 입문자부터 종합적인 로드맵까지 체계적인 학습 경로를 제공하는 방향으로 구성되어 있다. 또한, 추천 시스템, 지리 공간 분석, 데이터셋 증류, 그리고 클래스 불균형 처리와 같이 특정 응용 분야나 데이터 특성에 초점을 맞춘 심화 학습 주제들이 부상하고 있다. 전반적으로 이론 학습을 넘어 실제 문제 해결을 위한 실용적인 솔루션과 전문 분야별 자료 모음이 활발하게 이루어지고 있다.",
+      "summary_en": "The learning area is consolidating comprehensive, structured paths for mastering core fields like ML and AI, alongside curated resources for practical application. There is a noticeable trend toward specialized deep dives, covering areas such as geospatial analysis, recommender systems, and handling class imbalance. Furthermore, the collection of resources suggests a focus on specific, powerful tools and techniques, including JAX and dataset distillation.",
       "keywords": [
         "awesome-list",
         "awesome",
@@ -443,8 +443,8 @@
     },
     "Dataset": {
       "count": 7,
-      "summary": "데이터셋 분야는 범용적인 딥러닝 프레임워크와의 통합을 유지하는 동시에, 실제 데이터의 민감성이나 부족 문제를 해결하기 위해 합성 데이터 생성 및 표 형식 데이터 처리에 집중하고 있다. 또한, 최신 LLM 생태계의 확산에 따라 다양한 모델의 API 접근성을 검증하고 구조화하는 허브 역할의 데이터셋이 중요해지고 있다.",
-      "summary_en": "The dataset area is consolidating around structured data formats, particularly tabular data, with a strong focus on synthetic data generation tools. There is also a clear trend toward curating and cataloging resources related to large language models and remote sensing data.",
+      "summary": "데이터셋 분야는 범용 프레임워크와 함께 사용 가능한 표준화된 데이터셋 모음 제공에 집중하고 있다. 특히, 표 형식 데이터의 합성 및 모델링을 위한 도구와 접근 방식이 활발하게 개발되고 있으며, 다양한 LLM의 API 연결 및 검증된 데이터셋 허브 구축도 중요한 흐름을 보이고 있다.",
+      "summary_en": "The dataset area is focusing on providing structured resources for modern AI workflows, particularly around large language models and synthetic data generation. There is a clear trend toward curated hubs that catalog various LLM APIs and specialized datasets, alongside tools for creating synthetic tabular data. Furthermore, specialized domains like remote sensing are seeing dedicated, comprehensive collections of related data and methodologies.",
       "keywords": [
         "dataset",
         "generative-ai",
@@ -462,8 +462,8 @@
       ]
     }
   },
-  "overall": "AI 오픈소스 생태계는 단순한 모델 개발을 넘어, 에이전트가 복잡한 워크플로우를 수행하고 실제 환경에서 작업을 자동화하는 방향으로 강력하게 이동하고 있습니다. 특히, 생성 AI의 결과물을 3D 모델링, CAD, 웹 상호작용 등 물리적/디지털 콘텐츠 제작 전반에 걸쳐 통합하고, 이를 로컬 및 엣지 디바이스에서 구동하는 경량화 및 최적화에 초점이 맞춰지고 있습니다. 전반적으로는 모델 구동, 검증, 배포의 전 과정(MLOps, Eval)을 아우르는 시스템화와, 다양한 모달리티 및 외부 시스템과의 유연한 연결성이 핵심 동력으로 부상하고 있습니다.",
-  "overall_en": "The overall trend in AI open source is shifting from isolated model capabilities to building complex, autonomous systems. This is evidenced by the maturation of AI agents capable of executing multi-step workflows across diverse environments, from web automation to native binaries. Supporting this shift, there is a strong emphasis on robust infrastructure, including advanced MLOps for model deployment and comprehensive evaluation frameworks for reliability. Furthermore, the integration of specialized domains like 3D modeling, robotics, and multimodal understanding into these agentic workflows is accelerating.",
+  "overall": "AI 오픈소스 생태계는 단순한 모델 개발 단계를 넘어, 에이전트 중심의 복잡한 시스템 통합 및 자동화로 빠르게 이동하고 있습니다. 특히, 여러 모달리티(텍스트, 비전, 오디오 등)를 아우르며 실제 시스템과 상호작용하는 능력(앱 동작, 웹 자동화, 3D 생성 등)에 초점이 맞춰지고 있습니다. 또한, 이러한 복잡한 시스템을 안정적으로 운영하고 신뢰성을 확보하기 위해 MLOps, 체계적인 평가(Eval), 그리고 보안 검증의 중요성이 전 분야에 걸쳐 핵심 동력으로 작용하고 있습니다.",
+  "overall_en": "The overall trend in AI open source is shifting from isolated model capabilities to complex, integrated systems. Core development is focused on building sophisticated AI agents capable of multi-step reasoning, system interaction (like web automation and app control), and maintaining long-term context. Furthermore, there is a strong emphasis on operationalizing these systems through robust MLOps, standardized evaluation frameworks, and the ability to run models efficiently across local and edge devices. This maturation is evident across modalities, with specialized areas like 3D, Vision, and CAD integrating AI into tangible, real-world applications.",
   "trending_topics": [
     "mcp",
     "ai-agents",
@@ -481,23 +481,23 @@
   "fastest": [
     {
       "name": "walidboulanouar/freefall",
-      "vel": 12697.5
+      "vel": 10108.7
     },
     {
       "name": "deepseek-ai/deepseek-harness",
-      "vel": 2354.5
-    },
-    {
-      "name": "wrong-nebula/sculta",
-      "vel": 2080.3
+      "vel": 2340.2
     },
     {
       "name": "morluto/rea",
-      "vel": 2035.9
+      "vel": 2031.9
     },
     {
-      "name": "Ebony-Vinyl/dsh-our-free-model",
-      "vel": 1182.6
+      "name": "wrong-nebula/sculta",
+      "vel": 2014.8
+    },
+    {
+      "name": "ccch1mneyyy/dsh-Go",
+      "vel": 1176.4
     }
   ]
 }
