@@ -20,7 +20,7 @@ const I18N = {
     loadErr: '데이터를 못 불러왔다 — 잠시 뒤 새로고침해 줘',
     footer: '데이터: GitHub Search API · 점수는 유지보수·라이선스·인기·문서 휴리스틱 합산 · 아이콘 Lucide(ISC)',
     updated: (s) => `갱신 ${s}`,
-    sheet: { category: '카테고리', language: '언어', license: '라이선스', stars: '스타', velocity: '일평균 스타', issues: '열린 이슈', created: '생성', push: '최근 푸시', reasons: '실전점수 근거', topics: '토픽', github: 'GitHub에서 열기', home: '홈페이지' },
+    sheet: { category: '카테고리', language: '언어', license: '라이선스', stars: '스타', velocity: '일평균 스타', issues: '열린 이슈', created: '생성', push: '최근 푸시', reasons: '실전점수 근거', topics: '토픽', github: 'GitHub에서 열기', diagram: '구조도 보기', home: '홈페이지' },
     issues: '이슈',
     none: '(설명 없음)',
     toggle: 'EN',
@@ -42,7 +42,7 @@ const I18N = {
     loadErr: "Couldn't load the data — please refresh in a moment",
     footer: 'Data: GitHub Search API · score = maintenance + license + popularity + docs heuristic · Icons: Lucide (ISC)',
     updated: (s) => `Updated ${s}`,
-    sheet: { category: 'Category', language: 'Language', license: 'License', stars: 'Stars', velocity: 'Stars/day', issues: 'Open issues', created: 'Created', push: 'Last push', reasons: 'Score basis', topics: 'Topics', github: 'Open on GitHub', home: 'Homepage' },
+    sheet: { category: 'Category', language: 'Language', license: 'License', stars: 'Stars', velocity: 'Stars/day', issues: 'Open issues', created: 'Created', push: 'Last push', reasons: 'Score basis', topics: 'Topics', github: 'Open on GitHub', diagram: 'View diagram', home: 'Homepage' },
     issues: 'issues',
     none: '(no description)',
     toggle: '한국어',
@@ -288,13 +288,16 @@ function openSheet(name) {
   const topics = (r.topics || []).map((x) => `<span class="chip">${escapeHtml(x)}</span>`).join('');
   const reasons = (r.prod_reasons || []).map((x) => `<li>${escapeHtml(reasonText(x))}</li>`).join('');
   const home = r.homepage ? `<a class="btn btn-2" href="${escapeAttr(r.homepage)}" target="_blank" rel="noopener">${t.sheet.home}${icon('i-external')}</a>` : '';
+  // 레포 구조도(gitdiagram.com) — 깃허브 주소의 도메인만 바꾼 외부 링크
+  const gh = /^https:\/\/github\.com\/([^/]+\/[^/?#]+)$/.exec(r.url || '');
+  const diagram = gh ? `<a class="btn btn-2" href="${escapeAttr('https://gitdiagram.com/' + gh[1])}" target="_blank" rel="noopener">${t.sheet.diagram}${icon('i-external')}</a>` : '';
   const ko = state.lang === 'ko' ? (r.summary_ko || r.description) : (r.description || r.summary_ko);
   const second = state.lang === 'ko' ? (r.summary_ko && r.description ? r.description : '') : '';
   el('sheet-body').innerHTML = `
     <div class="sheet-head"><h2><a href="${escapeAttr(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.name)}</a></h2><div class="score ${sc} big">${r.prod_score}</div></div>
     <p class="sheet-desc">${escapeHtml(ko || t.none)}</p>
     ${second ? `<p class="sheet-en">${escapeHtml(second)}</p>` : ''}
-    <div class="sheet-actions"><a class="btn btn-1" href="${escapeAttr(r.url)}" target="_blank" rel="noopener">${t.sheet.github}${icon('i-external')}</a>${home}</div>
+    <div class="sheet-actions"><a class="btn btn-1" href="${escapeAttr(r.url)}" target="_blank" rel="noopener">${t.sheet.github}${icon('i-external')}</a>${diagram}${home}</div>
     <div class="sheet-stats">
       <div><span>${t.sheet.category}</span><b>${catIcon(r.category)}${escapeHtml(r.category)}</b></div>
       <div><span>${t.sheet.language}</span><b>${escapeHtml(r.language || '—')}</b></div>
