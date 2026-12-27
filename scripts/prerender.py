@@ -114,10 +114,17 @@ def score_class(s) -> str:
     return "good" if s >= 70 else "mid" if s >= 40 else "bad"
 
 
+def diagram_url(url) -> str:
+    """GitHub 레포 주소 → gitdiagram 구조도 주소(app.js openSheet() 와 같은 규칙). 레포 주소가 아니면 빈 문자열."""
+    m = re.fullmatch(r"https://github\.com/([^/]+/[^/?#]+)", url or "")
+    return f"https://gitdiagram.com/{m.group(1)}" if m else ""
+
+
 def card_html(r: dict, prefix: str = "../../") -> str:
     """app.js:184 card()와 같은 클래스 구조 — styles.css 재사용.
-    단, 정적 페이지에서는 <article> 대신 <a>로 감싸 GitHub으로 직접 링크한다
-    (JS 없이도 동작 + 크롤러가 따라갈 아웃링크 확보)."""
+    단, 정적 페이지에는 상세창이 없어 카드 어디를 눌러도 GitHub으로 간다
+    (JS 없이도 동작 + 크롤러가 따라갈 아웃링크 확보). 카드 전체를 <a>로 감싸면 구조도
+    링크를 안에 넣을 수 없어서, 이름 링크를 styles.css .card-link::after 로 카드 크기만큼 넓힌다."""
     reasons = " · ".join((r.get("prod_reasons") or [])[:3])
     flags = ""
     if (r.get("star_velocity") or 0) >= 100:
@@ -129,16 +136,21 @@ def card_html(r: dict, prefix: str = "../../") -> str:
         badges += f'<span class="badge">{e(r["language"])}</span>'
     if r.get("license"):
         badges += f'<span class="badge">{e(r["license"])}</span>'
-    return f"""      <a class="card" href="{e(r.get('url'))}" target="_blank" rel="noopener">
+    diagram = diagram_url(r.get("url"))
+    if diagram:
+        # nofollow: 구조도는 열 때 새로 그려진다 → 크롤러가 수천 개를 열어 남의 하루 한도를 쓰지 않게
+        badges += (f'<a class="badge diagram" href="{e(diagram)}" target="_blank" rel="noopener nofollow" '
+                   f'aria-label="{e(r.get("name"))} 구조도 보기">구조도{icon(prefix, "i-external")}</a>')
+    return f"""      <article class="card">
         <div class="card-top">
-          <div class="card-name">{flags}{e(r.get('name'))}</div>
+          <div class="card-name">{flags}<a class="card-link" href="{e(r.get('url'))}" target="_blank" rel="noopener">{e(r.get('name'))}</a></div>
           <div class="score {score_class(r.get('prod_score'))}">{e(r.get('prod_score'))}</div>
         </div>
         <div class="card-desc">{e(r.get('summary_ko') or r.get('description'))}</div>
         <div class="badges">{badges}</div>
         <div class="reasons">{e(reasons)}</div>
         <div class="card-foot"><span>{icon(prefix, "i-star")}{fmt(r.get('stars'))}</span><span>{icon(prefix, "i-clock")}{e(r.get('last_push') or '?')}</span><span>{icon(prefix, "i-issue")}이슈 {fmt(r.get('open_issues'))}</span></div>
-      </a>"""
+      </article>"""
 
 
 def cat_nav(cats: list, current: str | None, prefix: str) -> str:
